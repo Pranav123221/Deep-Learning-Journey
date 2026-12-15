@@ -1,0 +1,6 @@
+
+tensorflow>=2.15
+keras-tuner>=1.4.7
+numpy
+matplotlib
+scikit-learn
