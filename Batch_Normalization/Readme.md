@@ -9,7 +9,6 @@ Table of Contents
 3. Training vs. Inference Behavior
 4. Implementations
 	• NumPy (From Scratch)
-	• PyTorch
 	• TensorFlow / Keras
 5. Where to Place BatchNorm
 6. BatchNorm vs. Other Normalization Layers
