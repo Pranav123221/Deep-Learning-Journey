@@ -2,7 +2,6 @@
 
 ![Python](https://shields.io)
 ![NumPy](https://shields.io)
-![PyTorch](https://shields.io)
 ![TensorFlow](https://shields.io)
 
 **AdaGrad (Adaptive Gradient Algorithm)** is a first-order optimization algorithm introduced by Duchi et al. (2011) that **adapts the learning rate individually for every parameter** based on the historical sum of its squared gradients. It performs larger updates for infrequent (sparse) features and smaller updates for frequent (dense) features, making it a foundational algorithm for NLP, recommender systems, and sparse data.
