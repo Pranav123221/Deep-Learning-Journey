@@ -1,11 +1,11 @@
 # 🧠 Deep Learning Journey
 
 <p align="center">
-  ** Complete deep learning journey from neural network to rnn , gru LSTM
+  <strong>Complete Deep Learning journey from Neural Networks to RNN, GRU, and LSTM</strong>
 </p>
 
 <p align="center">
-  A practical and mathematical exploration of Deep Learning — understanding how neural networks learn, optimize parameters, extract representations, and generalize to unseen data.
+  A practical and mathematical exploration of Deep Learning — understanding how neural networks learn, optimize parameters, extract representations, model sequences, and generalize to unseen data.
 </p>
 
 <p align="center">
@@ -20,7 +20,7 @@
 # 📍 Deep Learning Journey — Visual Overview
 
 <p align="center">
-  <img src="https://placehold.co/1100x300/101827/FFFFFF?text=DEEP+LEARNING+JOURNEY%0A%0AMathematics+%E2%86%92+Neural+Networks+%E2%86%92+Backpropagation+%E2%86%92+CNNs+%E2%86%92+Transfer+Learning" width="100%" alt="Deep Learning Journey" />
+  <img src="https://placehold.co/1100x300/101827/FFFFFF?text=DEEP+LEARNING+JOURNEY%0A%0AMathematics+%E2%86%92+CNNs+%E2%86%92+Transfer+Learning+%E2%86%92+RNN+%E2%86%92+GRU+%E2%86%92+LSTM" width="100%" alt="Deep Learning Journey" />
 </p>
 
 ## 🎯 About This Repository
@@ -44,6 +44,9 @@ The journey covers:
 - CNN architectures and computer vision.
 - Training optimization and model evaluation.
 - Transfer Learning and Fine-Tuning.
+- Recurrent Neural Networks (RNN) and Backpropagation Through Time (BPTT).
+- Gated Recurrent Units (GRU).
+- Long Short-Term Memory (LSTM) networks.
 
 **Learning Philosophy:**
 
@@ -922,7 +925,7 @@ Understand techniques that improve training stability, computational efficiency,
 
 # 13. Transfer Learning and Fine-Tuning
 
-The final milestone is understanding how pretrained neural networks can transfer previously learned representations to new tasks.
+Understanding how pretrained neural networks can transfer previously learned representations to new tasks.
 
 ### Core Concepts
 
@@ -1034,6 +1037,228 @@ Complete model:
 
 ---
 
+# 14. Recurrent Neural Networks (RNN)
+
+RNNs process sequential data by maintaining a recurrent hidden state that carries information across time steps.
+
+### Core Concepts
+
+- Sequential modeling and temporal dependencies.
+- Hidden state recurrence and parameter sharing across time.
+- Sequence-to-One, One-to-Sequence, Sequence-to-Sequence, and Many-to-Many topologies.
+- Backpropagation Through Time (BPTT).
+- Truncated BPTT.
+- Vanishing and exploding gradients in long sequences.
+- Gradient norm clipping.
+- Bidirectional RNNs.
+
+### Mathematical Formulation
+
+At time step t:
+
+**Hidden State Update**
+
+<div align="center">
+
+**hₜ = tanh(Wₕₕhₜ₋₁ + Wₓₕxₜ + bₕ)**
+
+</div>
+
+**Output Prediction**
+
+<div align="center">
+
+**ŷₜ = Wₕᵧhₜ + bᵧ**
+
+</div>
+
+**BPTT Gradient Through Time (Jacobian Product)**
+
+<div align="center">
+
+**∂Lₜ / ∂hₖ = (∂Lₜ / ∂hₜ) × ∏ⱼ₌ₖ₊₁ᵗ (∂hⱼ / ∂hⱼ₋₁)**
+
+</div>
+
+Where:
+
+- xₜ = Input tensor at time step t.
+- hₜ₋₁ = Previous hidden state.
+- hₜ = Current hidden state.
+- Wₕₕ, Wₓₕ, Wₕᵧ = Shared recurrent, input, and output weight matrices.
+
+### Practical Experiments
+
+- Implement a vanilla RNN cell from scratch in NumPy.
+- Train a character-level language model in PyTorch.
+- Compare full BPTT vs truncated BPTT.
+- Observe gradient norms across sequence lengths (T = 10, 50, 200).
+- Apply gradient clipping to stabilize training.
+
+### Visualizations
+
+- Unrolled RNN computation graph across time steps.
+- Hidden state activations heatmap.
+- Gradient norm decay/explosion plots over time.
+
+---
+
+# 15. Gated Recurrent Units (GRU)
+
+GRUs simplify gated sequence modeling by merging the cell and hidden states and using two gating mechanisms to regulate information flow.
+
+### Core Concepts
+
+- Gated recurrence for mitigating vanishing gradients.
+- Update gate and reset gate mechanics.
+- Candidate hidden state computation.
+- Fewer parameters than LSTM for faster convergence on medium-length sequences.
+- Layer normalization and dropout in recurrent layers.
+
+### Mathematical Formulation
+
+At time step t:
+
+**Update Gate**
+
+<div align="center">
+
+**zₜ = σ(Wᵤxₜ + Uᵤhₜ₋₁ + bᵤ)**
+
+</div>
+
+**Reset Gate**
+
+<div align="center">
+
+**rₜ = σ(Wᵣxₜ + Uᵣhₜ₋₁ + bᵣ)**
+
+</div>
+
+**Candidate Hidden State**
+
+<div align="center">
+
+**h̃ₜ = tanh(Wₕxₜ + Uₕ(rₜ ⊙ hₜ₋₁) + bₕ)**
+
+</div>
+
+**Final Hidden State**
+
+<div align="center">
+
+**hₜ = (1 − zₜ) ⊙ hₜ₋₁ + zₜ ⊙ h̃ₜ**
+
+</div>
+
+Where:
+
+- ⊙ = Element-wise (Hadamard) product.
+- zₜ = Controls how much past information is retained vs overwritten.
+- rₜ = Controls how much past state is ignored when computing the candidate state.
+
+### Practical Experiments
+
+- Implement a GRU cell from scratch with NumPy/PyTorch.
+- Benchmark parameter count and training speed vs Vanilla RNN.
+- Evaluate on time-series forecasting and sentiment classification.
+- Inspect update-gate activations across noisy vs salient tokens.
+
+### Visualizations
+
+- GRU gate diagrams (zₜ and rₜ flow).
+- Gate activation trajectories over a sequence.
+- Loss convergence comparison (RNN vs GRU).
+
+---
+
+# 16. Long Short-Term Memory (LSTM)
+
+LSTMs introduce an explicit memory cell state regulated by three gates to preserve long-range dependencies across extended sequences.
+
+### Core Concepts
+
+- Constant Error Carousel (CEC) and additive cell-state updates.
+- Forget, input, and output gate mechanisms.
+- Separation of long-term memory (cell state cₜ) and short-term working state (hidden state hₜ).
+- Stacked and bidirectional LSTMs.
+- Peephole variants and sequence-to-sequence encoder-decoder foundations.
+
+### Mathematical Formulation
+
+At time step t:
+
+**Forget Gate**
+
+<div align="center">
+
+**fₜ = σ(Wᶠxₜ + Uᶠhₜ₋₁ + bᶠ)**
+
+</div>
+
+**Input Gate**
+
+<div align="center">
+
+**iₜ = σ(Wⁱxₜ + Uⁱhₜ₋₁ + bⁱ)**
+
+</div>
+
+**Candidate Cell State**
+
+<div align="center">
+
+**c̃ₜ = tanh(Wᶜxₜ + Uᶜhₜ₋₁ + bᶜ)**
+
+</div>
+
+**Cell State Update**
+
+<div align="center">
+
+**cₜ = fₜ ⊙ cₜ₋₁ + iₜ ⊙ c̃ₜ**
+
+</div>
+
+**Output Gate**
+
+<div align="center">
+
+**oₜ = σ(Wᵒxₜ + Uᵒhₜ₋₁ + bᵒ)**
+
+</div>
+
+**Hidden State Update**
+
+<div align="center">
+
+**hₜ = oₜ ⊙ tanh(cₜ)**
+
+</div>
+
+### Sequence Architecture Comparison
+
+| Architecture | State Vector(s) | Gates | Relative Params (same hidden size) | Best Fit |
+|---|---|---|---|---|
+| Vanilla RNN | hₜ | None | ~1× | Short sequences, BPTT intuition |
+| GRU | hₜ | Reset, Update | ~3× | Balanced speed/accuracy, moderate context |
+| LSTM | cₜ, hₜ | Forget, Input, Output | ~4× | Long-range dependencies, complex state tracking |
+
+### Practical Experiments
+
+- Implement an LSTM cell from scratch and verify against `nn.LSTM`.
+- Test long-range copy/recall tasks where Vanilla RNN fails.
+- Tune forget-gate bias initialization for long-horizon stability.
+- Compare GRU vs LSTM on perplexity, latency, and peak VRAM.
+
+### Visualizations
+
+- LSTM memory cell and gate flow diagram.
+- Cell state (cₜ) vs hidden state (hₜ) norms over time.
+- Gate saturation histograms across epochs.
+
+---
+
 # 🧪 Practical Experimentation
 
 | Experiment | Learning Objective |
@@ -1051,6 +1276,9 @@ Complete model:
 | CNN Architecture Comparison | Analyze architecture performance |
 | Transfer Learning | Reuse pretrained representations |
 | Fine-Tuning | Adapt pretrained models |
+| Vanilla RNN & BPTT | Model sequential data and diagnose vanishing gradients |
+| GRU Sequence Model | Compare gated recurrence efficiency and convergence |
+| LSTM Long-Context Task | Preserve long-range dependencies with cell-state gating |
 
 ---
 
@@ -1091,6 +1319,13 @@ Visualizations are an essential part of this journey.
 - Pooling outputs.
 - CNN architecture.
 
+### Sequence Model Visualizations
+
+- Unrolled RNN / GRU / LSTM graphs.
+- Gate activation heatmaps (forget, input, update, reset, output).
+- Cell state vs hidden state trajectories.
+- Gradient flow across time steps.
+
 ### Evaluation Visualizations
 
 - Confusion matrices.
@@ -1111,33 +1346,12 @@ Visualizations are an essential part of this journey.
 | Visualization | Matplotlib, Seaborn |
 | Deep Learning Framework | PyTorch |
 | Computer Vision | Torchvision, OpenCV |
+| Sequence & NLP Utilities | Tokenizers, Datasets |
 | Image Processing | Pillow |
 | Machine Learning Utilities | Scikit-learn |
 | Development Environment | Jupyter Notebook |
 | Cloud Computing | Google Colab |
 | Version Control | Git and GitHub |
-
----
-
-# 📈 Learning Progress
-
-| Phase | Topic | Status |
-|---|---|---|
-| 01 | Mathematical Foundations | 🔄 Learning / Revising |
-| 02 | Neural Network Fundamentals | 🔄 Learning / Revising |
-| 03 | Activation Functions | ⬜ Pending |
-| 04 | Forward Propagation | ⬜ Pending |
-| 05 | Loss Functions | ⬜ Pending |
-| 06 | Backpropagation | ⬜ Pending |
-| 07 | Optimization Algorithms | ⬜ Pending |
-| 08 | Deep Neural Networks | ⬜ Pending |
-| 09 | Regularization | ⬜ Pending |
-| 10 | CNN Fundamentals | ⬜ Pending |
-| 11 | CNN Architectures | ⬜ Pending |
-| 12 | Training Optimization | ⬜ Pending |
-| 13 | Transfer Learning | 🎯 Final Milestone |
-
-*Progress will be updated as concepts are revised and practical implementations are completed.*
 
 ---
 
@@ -1155,12 +1369,14 @@ By completing this journey, I aim to develop the ability to:
 8. Optimize neural network training workflows.
 9. Apply pretrained architectures to custom datasets.
 10. Perform feature extraction and fine-tuning using Transfer Learning.
+11. Derive BPTT and implement RNN, GRU, and LSTM cells for sequential modeling.
+12. Benchmark gated recurrent architectures on long-range dependencies and compute trade-offs.
 
 ---
 
 ## 🚀 Final Direction
 
-**From individual artificial neurons to pretrained Deep Learning architectures.**
+**From individual artificial neurons to pretrained vision backbones and gated sequence models.**
 
 The objective is to build a strong foundation in Deep Learning through mathematical understanding, practical implementation, architecture exploration, and experimental validation.
 
