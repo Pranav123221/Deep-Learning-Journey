@@ -1,4 +1,4 @@
-# Long Short-Term Memory (LSTM) Gates: End-to-End Guide
+# Long Short-Term Memory (LSTM) Gates: End-to-End 
 
 An end-to-end technical guide and implementation reference for **Long Short-Term Memory (LSTM)** networks and their internal gating mechanisms.
 
